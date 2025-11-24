@@ -1,0 +1,51 @@
+---
+# tasks file for nginx_web
+- name: Install Nginx on Ubuntu nodes
+  apt:
+    name: nginx
+    state: present
+  when: ansible_distribution == "Ubuntu"
+  notify: Restart Nginx
+
+- name: Install httpd on Amz Linux nodes
+  yum:
+    name: httpd
+    state: present
+  when: ansible_distribution == "Amazon"
+  notify: Restart Httpd
+
+- name: Create a file on ubuntu nodes
+  template:
+    src: nginx.j2
+    dest: /etc/nginx/conf.d/custom.conf
+    owner: root
+    group: root
+    mode: '0644'
+  when: ansible_distribution == "Ubuntu"
+
+- name: Create a file on Amz linux nodes
+  template:
+    src: httpd.j2
+    dest: /etc/httpd/conf.d/custom.conf
+    owner: root
+    group: root
+    mode: '0644'
+  when: ansible_distribution == "Amazon"
+
+# Copy different files based on OS
+#
+- name: copy ubuntu files 
+  copy:
+    src: ~/folder4/nginx_web/files/ubuntu.txt
+    dest: /tmp/os-specific.txt
+    owner: venkata
+    group: root
+  when: ansible_distribution == "Ubuntu"
+
+- name: Copy Amz linux files
+  copy: 
+    src: ~/folder4/nginx_web/files/amazon.txt
+    dest: /tmp/os-specific.txt 
+    owner: sai
+    group: root
+  when: ansible_distribution == "Amazon"

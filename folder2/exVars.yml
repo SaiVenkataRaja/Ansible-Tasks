@@ -1,0 +1,12 @@
+---
+- name: Practicing Variable assignments and priorities 
+  become: yes
+  hosts: all
+    #vars:
+    #user: SVR
+  vars_files:
+    - vars.yml
+  tasks:
+    - debug:
+        msg: "The name of user : {{ user }} "
+

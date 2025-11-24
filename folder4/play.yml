@@ -1,0 +1,31 @@
+---
+- name: Tasks from AI
+  hosts: all
+  become: yes
+  tasks:
+    - name: Install apache2 on ubuntu nodes
+      ansible.builtin.apt:
+        name: apache2
+        state: present
+      when: ansible_distribution == "Ubuntu"
+
+    - name: Start and enable the apache2 service
+      ansible.builtin.service:
+        name: apache2
+        state: started
+        enabled: yes
+      when: ansible_distribution == "Ubuntu"
+
+# for amz linux
+    - name: Install httpd on amz linux nodes
+      ansible.builtin.yum:
+        name: httpd
+        state: present
+
+      when: ansible_distribution == "Amazon"
+    - name: Start and enable the httpd service
+      ansible.builtin.service:
+        name: httpd
+        state: started
+        enabled: yes
+      when: ansible_distribution == "Amazon"

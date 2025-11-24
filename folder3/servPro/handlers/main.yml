@@ -1,0 +1,19 @@
+---
+# handlers file for servPro
+- name: Restart Nginx
+  service:
+    name: nginx
+    state: restarted
+
+- name: Restart httpd
+  service:
+    name: httpd
+    state: restarted
+
+# Handler for Nginx deploy template
+#
+- name: Restart Nginx dep
+  service:
+    name: nginx
+    state: restarted
+

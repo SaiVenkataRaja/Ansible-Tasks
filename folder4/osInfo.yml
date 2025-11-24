@@ -1,0 +1,13 @@
+---
+- name: Create a file with stores OS related info on all nodes
+  hosts: all
+  become: yes
+  gather_facts: yes 
+  tasks: 
+    - name: creates the files
+      ansible.builtin.template:
+        src: ~/folder4/templates/osinfo.j2
+        dest: /tmp/osinfo.txt
+        owner: root
+        group: root
+        mode: '0644'

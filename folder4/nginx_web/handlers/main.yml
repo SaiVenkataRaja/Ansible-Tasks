@@ -1,0 +1,13 @@
+---
+# handlers file for nginx_web
+- name: Restart Nginx
+  apt:
+    name: nginx
+    state: restarted
+  when: ansible_distribution == "Ubuntu"
+
+- name: Restart Httpd
+  yum: 
+    name: httpd
+    state: restarted
+  when: ansible_distribution == "Amazon"

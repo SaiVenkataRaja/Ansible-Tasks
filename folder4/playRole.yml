@@ -1,0 +1,9 @@
+---
+- name: Multi-OS Nginx Deployment 
+  hosts: all
+  become: yes
+    #vars:
+    #nginx_port: 80
+    #httpd_port: 80
+  roles:
+    - nginx_web

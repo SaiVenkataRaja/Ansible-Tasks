@@ -1,0 +1,25 @@
+---
+- name: Install packages with loops and conditionals
+  hosts: all
+  become: yes
+  gather_facts: yes
+  tasks: 
+    - name: Install packages on ubuntu nodes
+      apt:
+        name: "{{item}}"
+        state: present
+      when: ansible_distribution == "Ubuntu"
+      loop:
+        - curl
+        - htop
+        - tree
+
+    - name: Install packages on Amz Linux nodes
+      yum:
+        name: "{{item}}"
+        state: present
+      when: ansible_distribution == "Amazon"
+      loop:
+        - git
+        - wget
+        - zip

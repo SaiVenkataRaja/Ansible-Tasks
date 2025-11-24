@@ -1,0 +1,44 @@
+# Create users and groups 
+# Add users to groups 
+---
+- name: Create Users and groups, Add users to groups 
+  become: yes
+  hosts: all
+  vars:
+    users_list:
+      - sai
+      - venkata
+      - raja
+  tasks:
+    - name: create group on Ubuntu nodes 
+      group:
+        name: devops
+        state: present
+      when: ansible_distribution == "Ubuntu"
+
+    - name: Create users and add users to group on Ubuntu nodes
+      user:
+        name: "{{ item }}"
+        state: present
+        groups: devops
+        shell: /bin/bash
+        append: yes
+      loop: "{{ users_list }}"
+      when: ansible_distribution == "Ubuntu"
+
+# for Amz Linux
+    - name: create group on Amz linux nodes
+      group:
+        name: cloudteam
+        state: present
+      when: ansible_distribution == "Amazon"
+
+    - name: Create users and add users to group
+      user:
+        name: "{{ item }}"
+        shell: /bin/sh
+        groups: cloudteam
+        append: yes
+        state: present
+      loop: "{{ users_list }}"
+      when: ansible_distribution == "Amazon"

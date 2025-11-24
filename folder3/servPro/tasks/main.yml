@@ -1,0 +1,63 @@
+---
+# tasks file for servPro
+# Install htop on all nodes 
+- name: Install htop on ubuntu machines
+  apt:
+    name: htop
+    state: present
+  when: ansible_facts['os_family'] == "Debian"
+
+- name: Install htop on AmzLinux machines
+  yum:
+    name: htop
+    state: present
+  when: ansible_facts['os_family'] == "RedHat"
+
+
+#Stop apache2 if installed on debian
+#
+- name: Stop apache2 service
+  service:
+    name: apache2
+    state: stopped
+    enabled: no
+  when: ansible_facts['os_family'] == "Debian"
+
+
+- name: Install Nginx on Ubuntu machines
+  apt:
+    name: nginx
+    state: present
+  when: ansible_facts['os_family'] == "Debian"
+
+- name: Start the Nginx service
+  service:
+    name: nginx
+    state: started
+    enabled: yes
+  when: ansible_facts['os_family'] == "Debian"
+  notify: Restart Nginx
+
+# Install and start httpd (amz linux)
+- name: Install httpd on Amz Linux machines
+  yum:
+    name: httpd
+    state: present
+  when: ansible_facts['os_family'] == "RedHat"
+
+- name: Start the httpd service
+  service:
+    name: httpd
+    state: started
+    enabled: yes
+  when: ansible_facts['os_family'] == "RedHat"
+  notify: Restart httpd
+#
+#
+# Task to deploy template
+#
+#- name: Deploy Nginx configuration
+#  template:
+#    src: nginx.conf.j2
+#    dest: /etc/nginx/nginx.conf
+#   notify: Restart Nginx dep

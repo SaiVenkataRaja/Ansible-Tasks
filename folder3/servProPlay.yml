@@ -1,0 +1,6 @@
+---
+- name: Playbook for Server Provisioning
+  hosts: all
+  become: yes
+  roles:
+    - servPro
